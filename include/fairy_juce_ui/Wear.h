@@ -25,14 +25,17 @@ struct WearItem
     bool operator== (const WearItem&) const = default;
 };
 
+// Handwriting texts a tape piece can carry by default.
+const std::vector<juce::String>& wearTapeTexts();
+
 // Wear for a panel of `area` size. Tape pieces and stains never intersect `keepClear` (controls, silkscreen
 // text, cables); scratches and screws do not care. Four screws, one per corner.
+// `tapeTexts` is what the tape pieces may say (default: wearTapeTexts()); a product passes its own.
 std::vector<WearItem> generateWear (uint32_t seed, juce::Rectangle<int> area,
-                                    const std::vector<juce::Rectangle<int>>& keepClear);
+                                    const std::vector<juce::Rectangle<int>>& keepClear,
+                                    const std::vector<juce::String>& tapeTexts = wearTapeTexts());
 
 // Axis-aligned box that contains everything an item draws (rotation, torn edges, glue residue, shadow).
 juce::Rectangle<float> wearExtent (const WearItem&);
 
-// Handwriting texts a tape piece can carry.
-const std::vector<juce::String>& wearTapeTexts();
 } // namespace fairy_juce

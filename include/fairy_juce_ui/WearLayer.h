@@ -23,6 +23,9 @@ public:
 
     explicit WearLayer (Layer layer = Layer::Background);
 
+    // What the tape pieces may say; empty list = the library's default texts.
+    void setTapeTexts (std::vector<juce::String> texts);
+
     void setSeed (uint32_t newSeed);
     uint32_t getSeed() const { return seed; }
 
@@ -39,6 +42,7 @@ private:
     Layer layer;
     uint32_t seed = 0;
     std::vector<juce::Rectangle<int>> keepClear;
+    std::vector<juce::String> tapeTexts;
 
     juce::Image cache;
     float cachedScale = 0.0f;

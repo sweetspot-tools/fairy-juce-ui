@@ -228,6 +228,15 @@ WearLayer::WearLayer (Layer l) : layer (l)
     setOpaque (layer == Layer::Background);
 }
 
+void WearLayer::setTapeTexts (std::vector<juce::String> texts)
+{
+    if (texts == tapeTexts)
+        return;
+    tapeTexts = std::move (texts);
+    dirty = true;
+    repaint();
+}
+
 void WearLayer::setSeed (uint32_t newSeed)
 {
     if (seed == newSeed)
@@ -263,7 +272,7 @@ void WearLayer::rebuild (float scale)
 
     juce::Graphics g (cache);
     g.addTransform (juce::AffineTransform::scale (scale));
-    const auto items = generateWear (seed, getLocalBounds(), keepClear);
+    const auto items = generateWear (seed, getLocalBounds(), keepClear, tapeTexts.empty() ? wearTapeTexts() : tapeTexts);
 
     if (layer == Layer::Background)
     {

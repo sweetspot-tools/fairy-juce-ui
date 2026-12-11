@@ -221,3 +221,12 @@ TEST_CASE ("wear layers draw something and never take mouse clicks")
             same = bg.getPixelAt (x, y) == bg2.getPixelAt (x, y);
     CHECK (same);
 }
+
+TEST_CASE ("wear: a product can supply its own tape texts")
+{
+    const std::vector<juce::String> mine { "side A?", "keep!" };
+    for (uint32_t seed = 1; seed < 40; ++seed)
+        for (const auto& item : generateWear (seed, kArea, kKeepClear, mine))
+            if (item.kind == WearKind::Tape)
+                CHECK ((item.text == "side A?" || item.text == "keep!"));
+}

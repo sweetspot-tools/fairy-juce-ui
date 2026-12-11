@@ -85,7 +85,8 @@ juce::Rectangle<float> wearExtent (const WearItem& item)
 }
 
 std::vector<WearItem> generateWear (uint32_t seed, juce::Rectangle<int> area,
-                                    const std::vector<juce::Rectangle<int>>& keepClear)
+                                    const std::vector<juce::Rectangle<int>>& keepClear,
+                                    const std::vector<juce::String>& texts)
 {
     std::vector<WearItem> items;
     if (area.isEmpty())
@@ -144,7 +145,6 @@ std::vector<WearItem> generateWear (uint32_t seed, juce::Rectangle<int> area,
 
     // One to three pieces of masking tape, where they fit.
     const auto wanted = 1 + tapeRandom.nextInt (3);
-    const auto& texts = wearTapeTexts();
     std::vector<juce::Rectangle<float>> placed;
     juce::StringArray used; // no text twice on one panel
     const auto inside = bounds.reduced (2.0f);
