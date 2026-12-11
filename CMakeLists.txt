@@ -17,6 +17,7 @@ add_library(fairy_juce_ui STATIC
     src/WearLayer.cpp)
 add_library(fairy_juce_ui::fairy_juce_ui ALIAS fairy_juce_ui)
 target_include_directories(fairy_juce_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_definitions(fairy_juce_ui PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0)
 target_link_libraries(fairy_juce_ui
     PUBLIC juce::juce_gui_basics
     PRIVATE FairyJuceFonts)
